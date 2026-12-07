@@ -2,6 +2,17 @@
   "recordedOn": "2026-10-12",
   "assets": [
     {
+      "file": "assets/infermatrix-waves.webp",
+      "project": "InferMatrix",
+      "origin": "brand poster crop",
+      "sourceFile": "assets/infermatrix-poster.png",
+      "width": 1160,
+      "height": 584,
+      "changes": "Cropped the lower artwork below the architecture diagrams and encoded it as WebP for the homepage.",
+      "sha256": "74945ce0c039cce5c1a0f8f933a192cb411af8f8d8237b004bba7950a3f2a03f",
+      "bytes": 98892
+    },
+    {
       "file": "assets/fonts/inter-latin-wght-normal.woff2",
       "project": "Inter",
       "origin": "Fontsource",

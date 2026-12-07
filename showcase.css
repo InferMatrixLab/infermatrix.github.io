@@ -1,0 +1,28 @@
+.gallery-heading { margin-bottom: 22px; text-align: left; }
+.gallery-heading h2 { margin: 0; font: 600 clamp(28px, 3vw, 40px)/1.2 var(--font); letter-spacing: -.035em; }
+.gallery-heading p { margin: 9px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.gallery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.gallery-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 100%; padding: 4px; background: #101d30; border: 1px solid var(--line); border-radius: 12px; }
+.gallery-tabs :is(a,button) { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; padding: 6px 11px; border: 0; border-radius: 8px; font: 500 14px/1.4 var(--font); text-decoration: none; color: #bed0e2; background: transparent; }
+.gallery-tabs :is(a,button):hover { color: #fff; background: #21334b; }
+.gallery-tabs [aria-selected="true"] { color: #fff; background: #304762; }
+.gallery-count { font-size: 11px; font-variant-numeric: tabular-nums; color: #b5cde2; }
+.gallery-tabs :focus-visible,.gallery-source:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gallery-source,.showcase .video-source { font: 500 13px/1.5 var(--font); color: #a7cbea; text-decoration: none; }
+.gallery-source:hover,.showcase .video-source:hover { color: white; text-decoration: underline; }
+.showcase [hidden] { display: none; }
+.showcase .showcase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)); gap: 21px 16px; }
+.showcase .showcase-grid[hidden] { display: none; }
+.showcase .video-card { border: 0; border-radius: 0; background: transparent; min-width: 0; overflow: visible; }
+.showcase .video-card:hover { transform: none; }
+.showcase .video-stage { aspect-ratio: 16/9; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #050b14; }
+.showcase .video-preview img { opacity: 1; }
+.showcase .video-play-icon { width: 32px; height: 32px; left: 9px; bottom: 9px; top: auto; transform: none; padding-left: 2px; border-color: #ffffff69; background: #071321de; font-size: 12px; box-shadow: none; }
+.showcase .video-duration { right: 9px; bottom: 9px; padding: 2px 6px; font: 500 11px/1.5 var(--font); font-variant-numeric: tabular-nums; }
+.showcase .video-info { padding: 10px 2px 0; }
+.showcase .video-info h3 { margin: 0; font: 600 16px/1.4 var(--font); overflow-wrap: anywhere; }
+.showcase .video-description { margin: 4px 0 6px; color: var(--muted); font: 400 14px/1.5 var(--font); }
+@media (max-width: 550px) {
+  .gallery-tabs :is(a,button) { min-height: 40px; padding-inline: 8px; font-size: 13px; }
+  .gallery-toolbar { row-gap: 10px; }
+}

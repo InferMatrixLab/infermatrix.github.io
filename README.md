@@ -14,7 +14,7 @@ A bilingual, buildless website showcasing seven open-source inference projects: 
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The deployable files are already at the repository root: `index.html`, `styles.css`, `assistant.css`, `app.js`, `showcase.js`, `inferrsi.js`, `assistant.js`, `video-resources.js`, `robots.txt`, `sitemap.xml`, and `assets/`.
+Open [http://localhost:8000](http://localhost:8000). Serve the repository root, including the stylesheets, scripts and assets referenced by `index.html`.
 
 The language switch also selects the text font stack. Chinese prefers PingFang SC on Apple devices, with Inter for Latin text and Noto Sans SC or Microsoft YaHei for Chinese where available. English uses the Apple system font or Inter. Latin headings use Inter. The variable font is served from this repository.
 
@@ -64,16 +64,12 @@ Bind each custom domain in its Pages project. The registrar must delegate `infer
 - Qwen3-TTS and Drama 3 dedicated-engine examples with pinned, workload-specific C1/C64 audio-throughput comparisons. See `INFERRSI.md` and `BENCHMARK_EVIDENCE.json`; these are author-reported results, not independently rerun benchmarks.
 - MiniCPM-o 4.5 single-GPU streaming speech: H200 target configuration with explicitly labelled L20X source C1/C32 measurements and reproduction links. The all-metric 2× target is unmet; the measured r11 profile has a HiFT numerical failure and pending speech-quality gates.
 - h3-metal as a fourth dedicated-engine example: original H3 and distilled FastH3 on Apple M5 Max, with separate cold/warm measurements, pinned evidence and explicit checkpoint/quality limitations.
-- Infer RSI in the focus strip and a fifth bilingual autonomous-inference-optimization explorer direction.
+- InferRSI in the bilingual ecosystem explorer.
 - Public Recipes catalog links in the navigation and InferRSI section.
 
 ## MIRA assistant guide
 
-The header avatar and a small full-body floating sticker open the same bilingual
-project guide. The floating sticker appears after the header leaves the viewport;
-its dismiss control appears on mouse hover or keyboard focus and remains available
-on touch devices. Dismissal is remembered, and opening the guide from the header
-or footer restores the sticker.
+MIRA is available from the fixed desktop sidebar, the mobile header and the footer. Project cards can open the guide with the current project selected.
 
 This is an explicitly labeled **local-content navigation demo**, not a connected
 AI model. Replies use preset project material and source links. No model endpoint,

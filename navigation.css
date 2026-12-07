@@ -1,0 +1,178 @@
+.site-header {
+  z-index: 20;
+  background: var(--surface);
+  border-color: var(--line);
+}
+.site-header .main-nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  font: 500 15px/1.4 var(--font);
+  letter-spacing: 0;
+}
+.main-nav a svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-header .main-nav a:hover,
+.site-header .main-nav a:focus-visible {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.site-header .main-nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--cyan) 12%, var(--surface));
+  color: var(--text);
+  font-weight: 650;
+}
+.main-nav a[aria-current="location"] svg { color: var(--cyan); }
+.site-header .language-button {
+  min-width: 44px;
+  min-height: 44px;
+  font: 550 13px/1.4 var(--font);
+  letter-spacing: 0;
+}
+main section[id] { scroll-margin-top: 0; }
+
+@media (min-width: 1101px) {
+  html { scroll-padding-top: 20px; }
+  body {
+    --rail-width: clamp(196px, 16vw, 236px);
+    padding-inline-start: var(--rail-width);
+  }
+  .site-header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    width: var(--rail-width);
+    height: 100%;
+    margin: 0;
+    padding: 27px 16px 17px;
+    border: 0;
+    border-inline-end: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .site-header .brand {
+    width: min(100%, 182px);
+    margin-inline: auto;
+    padding: 8px 11px;
+  }
+  .site-header .main-nav {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .site-header .header-actions {
+    margin-top: auto;
+    padding: 19px 6px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-header .header-cta, .site-header .menu-toggle { display: none !important; }
+}
+
+@media (max-width: 1100px) {
+  :root { --nav-bar-height: 64px; }
+  html { scroll-padding-top: calc(var(--nav-bar-height) + 12px); }
+  body { padding-top: var(--nav-bar-height); }
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    height: var(--nav-bar-height);
+    padding: 7px clamp(12px, 3vw, 34px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .brand {
+    width: clamp(104px, calc(100vw - 202px), 160px);
+    padding: 5px 8px;
+    border-radius: 8px;
+  }
+  .site-header .header-actions { gap: clamp(3px, 1.3vw, 12px); }
+  .site-header .header-cta { display: none; }
+  .site-header .menu-toggle {
+    display: flex !important;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .menu-toggle > span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+  }
+  .menu-toggle[aria-expanded=true] > span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded=true] > span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .site-header .main-nav {
+    position: absolute;
+    inset: 100% auto auto 0;
+    display: none;
+    width: min(100%, 320px);
+    max-height: calc(100dvh - var(--nav-bar-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 0;
+    background: var(--surface);
+    box-shadow: 0 16px 32px #0004;
+  }
+  .site-header .main-nav.is-open { display: flex; }
+}
+
+@media (max-width: 1100px) and (scripting: none) {
+  body { padding-top: 0; }
+  .site-header { position: static; height: auto; flex-wrap: wrap; }
+  .site-header .header-actions { display: none; }
+  .site-header .main-nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
