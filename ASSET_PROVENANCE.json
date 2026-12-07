@@ -175,6 +175,19 @@
       "changes": "Original supplied PNG bytes preserved"
     },
     {
+      "file": "assets/partners/openvoice-wordmark.svg",
+      "project": "OpenVoice",
+      "origin": "official-upstream",
+      "recordedOn": "2026-12-08",
+      "sourceUrl": "https://github.com/ThinkFlowLab/OpenVoice/blob/a7266b5f2a2f13b6a687e0d9b315f4523b80e166/docs/assets/openvoice-wordmark.svg",
+      "upstreamGitBlobSha": "8f6fce0736bef9c72cdc4189311f8c75d02ddf51",
+      "viewBox": "0 -68.34 710.91 136.69",
+      "bytes": 7103,
+      "sha256": "02dd38f14bf6ad0bc210c518a260b1222423e7fdaf28461ba53f4579dd0279b1",
+      "license": "No new license grant asserted",
+      "changes": "None"
+    },
+    {
       "file": "assets/architecture/gr.svg",
       "project": "vLLM-GR",
       "origin": "official-upstream",
@@ -190,6 +203,6 @@
       "bytes": 4400
     }
   ],
-  "updatedOn": "2026-12-07",
+  "updatedOn": "2026-12-08",
   "videoProvenance": "SHOWCASE.md"
 }

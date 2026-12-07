@@ -65,6 +65,10 @@ Source for all three: [the included InferMatrix poster](assets/infermatrix-poste
 
 `assets/partners/opendirector-logo.png` is the 1600 × 504 PNG supplied by the user for the Partners section. Original image bytes, colors and proportions are preserved. The logo links to [ThinkFlowLab/OpenDirector](https://github.com/ThinkFlowLab/OpenDirector). No additional license or trademark permission is asserted.
 
+## OpenVoice partner wordmark
+
+The [OpenVoice wordmark](https://github.com/ThinkFlowLab/OpenVoice/blob/a7266b5f2a2f13b6a687e0d9b315f4523b80e166/docs/assets/openvoice-wordmark.svg) is included unchanged from the project repository.
+
 ## October 19 additions
 InferRSI architecture is a brand-styled original SVG redraw based on the linked project documentation; it is not the upstream graphic. See INFERRSI.md. Video provenance is recorded in SHOWCASE.md. Benchmark sources and exact revisions are in BENCHMARK_EVIDENCE.json. Existing asset licenses are unchanged.
 

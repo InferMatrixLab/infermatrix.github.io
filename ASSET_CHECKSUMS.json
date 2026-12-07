@@ -119,6 +119,10 @@
     "sha256": "35565864561852e8955756bdc8e3b3190d04b4257d060a6e637ca8f6680070fd",
     "bytes": 95191
   },
+  "assets/partners/openvoice-wordmark.svg": {
+    "sha256": "02dd38f14bf6ad0bc210c518a260b1222423e7fdaf28461ba53f4579dd0279b1",
+    "bytes": 7103
+  },
   "assets/partners/opendirector-logo.png": {
     "sha256": "0153d1b4f5fb847a64ce383074e7172a56985da9f5db1c5fda238875b5d8f446",
     "bytes": 105249

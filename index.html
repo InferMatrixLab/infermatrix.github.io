@@ -17,9 +17,9 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261207-type">
   <link rel="stylesheet" href="assistant.css">
-  <link rel="stylesheet" href="directory.css?v=20261207-sidebar">
+  <link rel="stylesheet" href="directory.css?v=20261208-partners">
   <link rel="stylesheet" href="navigation.css?v=20261207-sidebar">
-  <script src="app.js?v=20261207-sidebar" defer></script>
+  <script src="app.js?v=20261208-partners" defer></script>
   <link rel="stylesheet" href="showcase.css?v=20261207-gallery">
   <script src="showcase.js?v=20261207-gallery" defer></script>
   <script src="video-resources.js?v=20261125-project-catalog" defer></script>
@@ -197,10 +197,16 @@
     </section>
     <section class="partners section-shell" id="partners" aria-labelledby="partners-title">
       <div class="section-heading"><h2 id="partners-title" data-i18n="partnersTitle">合作伙伴</h2><p data-i18n="partnersDescription">与开源伙伴一起，连接推理与创作。</p></div>
-      <article class="partner-card">
-        <a class="partner-logo" href="https://github.com/ThinkFlowLab/OpenDirector" target="_blank" rel="noopener noreferrer" aria-label="OpenDirector on GitHub"><img src="assets/partners/opendirector-logo.png" alt="OpenDirector" width="1600" height="504" loading="lazy" decoding="async"></a>
-        <div class="partner-info"><h3>OpenDirector</h3><p data-i18n="partnerOpenDirectorDescription">面向视频创作的智能体工作流。</p><a class="inline-link" href="https://github.com/ThinkFlowLab/OpenDirector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-      </article>
+      <div class="partner-grid">
+        <article class="partner-card">
+          <a class="partner-logo" href="https://github.com/ThinkFlowLab/OpenDirector" target="_blank" rel="noopener noreferrer" aria-label="OpenDirector on GitHub"><img src="assets/partners/opendirector-logo.png" alt="OpenDirector" width="1600" height="504" loading="lazy" decoding="async"></a>
+          <div class="partner-info"><h3>OpenDirector</h3><p data-i18n="partnerOpenDirectorDescription">面向视频创作的智能体工作流。</p><a class="inline-link" href="https://github.com/ThinkFlowLab/OpenDirector" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="partner-card">
+          <a class="partner-logo" href="https://github.com/ThinkFlowLab/OpenVoice" target="_blank" rel="noopener noreferrer" aria-label="OpenVoice on GitHub"><img src="assets/partners/openvoice-wordmark.svg" alt="OpenVoice" width="711" height="137" loading="lazy" decoding="async"></a>
+          <div class="partner-info"><h3>OpenVoice</h3><p data-i18n="partnerOpenVoiceDescription">基于 vLLM-Omni 的个人语音助手，支持语音输入和问答。</p><a class="inline-link" href="https://github.com/ThinkFlowLab/OpenVoice" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
     </section>
     <section class="open-source section-shell" id="open-source" aria-labelledby="open-source-title">
       <div class="source-lines" aria-hidden="true"></div><div class="source-inner"><div class="eyebrow"><span class="status-light"></span><span data-i18n="sourceKicker">下一篇章，由开放开启</span></div><h2 id="open-source-title" data-i18n="sourceTitle">一起构建，<br><span>下一个可能。</span></h2><p data-i18n="sourceDescription">从一个仓库开始，让一个想法生长。<br>一起推动推理技术向前。</p><div class="source-buttons"><a class="button button-primary" href="#projects"><span data-i18n="sourceCta">找到你的项目</span><span aria-hidden="true">↗</span></a><button class="button button-outline" id="poster-open"><span data-i18n="posterCta">查看品牌海报</span><span aria-hidden="true">⊞</span></button></div></div><div class="source-art" aria-hidden="true"><img src="assets/infermatrix-poster.png" alt="" loading="lazy"></div>
