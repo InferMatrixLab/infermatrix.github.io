@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [http://localhost:8000](http://localhost:8000). The deployable files are already at the repository root: `index.html`, `styles.css`, `assistant.css`, `app.js`, `showcase.js`, `inferrsi.js`, `assistant.js`, `video-resources.js`, `robots.txt`, `sitemap.xml`, and `assets/`.
 
-The stylesheet requests DM Sans and Manrope from Google Fonts. System-font fallbacks remain available when the external font service cannot be reached.
+The language switch also selects the text font stack. Chinese prefers PingFang SC on Apple devices, with Inter for Latin text and Noto Sans SC or Microsoft YaHei for Chinese where available. English uses the Apple system font or Inter. Latin headings use Inter. The variable font is served from this repository.
 
 ## 检查与维护 / Check and maintain
 

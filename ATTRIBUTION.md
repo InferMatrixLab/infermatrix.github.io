@@ -2,6 +2,10 @@
 
 This file records the assets used by the current website, checked on 2026-10-12. Rights remain with their respective owners. Linking a project, showing its name or mark, or including an Apache-licensed architecture figure does not grant rights to its trademarks or to unrelated InferMatrix branding.
 
+## Typeface
+
+The site uses the unmodified Latin normal variable font from [Inter, Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/inter/v/5.3.1), copyright The Inter Project Authors, under the [SIL Open Font License 1.1](licenses/Inter-OFL.txt).
+
 ## Official upstream architecture assets
 
 ### vLLM-Omni
