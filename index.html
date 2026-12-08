@@ -17,13 +17,13 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261207-type">
   <link rel="stylesheet" href="assistant.css">
-  <link rel="stylesheet" href="directory.css?v=20261208-partners">
+  <link rel="stylesheet" href="directory.css?v=20261208-rsi-cases">
   <link rel="stylesheet" href="navigation.css?v=20261207-sidebar">
   <script src="app.js?v=20261208-partners" defer></script>
   <link rel="stylesheet" href="showcase.css?v=20261207-gallery">
   <script src="showcase.js?v=20261207-gallery" defer></script>
   <script src="video-resources.js?v=20261125-project-catalog" defer></script>
-  <script src="inferrsi.js?v=20261029-h3" defer></script>
+  <script src="inferrsi.js?v=20261208-rsi-cases" defer></script>
   <script src="assistant.js?v=20261125-project-catalog" defer></script>
   <script src="navigation.js?v=20261207-sidebar" defer></script>
 </head>
@@ -186,13 +186,72 @@
       <div class="rsi-workflow" aria-label="InferRSI workflow"><span data-rsi-i18n="profile">01 / 定位瓶颈</span><span aria-hidden="true">→</span><span data-rsi-i18n="compare">02 / 实验与验证</span><span aria-hidden="true">→</span><span data-rsi-i18n="learn">03 / 沉淀与复用</span></div>
       <div class="rsi-actions"><a class="button button-primary" href="https://github.com/InferMatrixLab/InferRSI" target="_blank" rel="noopener noreferrer"><span data-rsi-i18n="repo">探索 InferRSI</span> ↗</a><a class="inline-link" href="https://github.com/InferMatrixLab/InferRSI/tree/main/docs/template" target="_blank" rel="noopener noreferrer" data-rsi-i18n="template">引擎交付模板 ↗</a></div>
       <p class="rsi-scope" data-rsi-i18n="scope">你驱动性能剖析与代码修改；InferRSI 执行和评估你提供的基准与验证命令。</p>
-      <div class="rsi-examples-heading"><h3 data-rsi-i18n="examples">专用引擎 · 实践案例</h3><span>MODEL × HARDWARE × EVIDENCE</span></div>
-      <div class="rsi-examples">
-        <article class="rsi-example"><div class="rsi-example-top"><span>01 / ASCEND 910B1</span><span class="rsi-status" data-rsi-i18n="ttsStatus">限定实验验收通过 · 作者报告</span></div><h3>Qwen3-TTS Engine</h3><p data-rsi-i18n="ttsDesc">面向 Qwen3-TTS-12Hz-1.7B-CustomVoice 的独立 NPU 语音引擎，结合持续批处理、NPU Graph 与流式音频。</p><div class="engine-benchmark"><div class="benchmark-label" data-rsi-i18n="metric">实测音频吞吐 · 相对基线倍数</div><div class="benchmark-grid"><div class="benchmark-cohort">C1 <span data-rsi-i18n="oneRequest">单并发</span></div><div><strong>4.81×</strong><span>vs vLLM-Omni</span></div><div><strong>14.18×</strong><span>vs SGLang-Omni</span></div><div class="benchmark-cohort">C64 <span data-rsi-i18n="sixtyFour">64 并发</span></div><div><strong>2.41×</strong><span>vs vLLM-Omni</span></div><div><strong>7.67×</strong><span>vs SGLang-Omni</span></div></div><p class="benchmark-note" data-rsi-i18n="ttsBench">作者报告 · 单张 910B1 / BF16 · 3 轮均值，每轮 128 请求；共享主机顺序测试，基线含兼容性修补。</p><a class="benchmark-source" href="https://github.com/InferMatrixLab/qwen3-tts-engine/blob/b4451682abac651f26046f8d27467de3f007e1e7/README.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="benchmarkSource">查看固定版本数据与测试条件 ↗</a></div><p class="rsi-limit" data-rsi-i18n="ttsLimit">单张 Ascend 910B1、固定模型与负载；仓库提供三轮性能与音频质量验收记录，不代表跨硬件的通用结论。</p><a class="inline-link" href="https://github.com/InferMatrixLab/qwen3-tts-engine" target="_blank" rel="noopener noreferrer" data-rsi-i18n="viewExample">查看案例与复现说明 ↗</a></article>
-        <article class="rsi-example"><div class="rsi-example-top"><span>02 / NVIDIA B300</span><span class="rsi-status rsi-status-caution" data-rsi-i18n="dramaStatus">实验案例 · 原目标未达成</span></div><h3>Drama 3 Engine</h3><p data-rsi-i18n="dramaDesc">面向单张 B300 的专用流式 TTS 引擎，将原生 FP8 MoE、持久 GPU 状态、CUDA Graph 与增量音频解码串联起来。</p><div class="engine-benchmark"><div class="benchmark-label" data-rsi-i18n="metric">实测音频吞吐 · 相对基线倍数</div><div class="benchmark-grid"><div class="benchmark-cohort">C1 <span data-rsi-i18n="oneRequest">单并发</span></div><div><strong>1.58×</strong><span>vs vLLM-Omni</span></div><div><strong>1.82×</strong><span>vs SGLang-Omni</span></div><div class="benchmark-cohort">C64 <span data-rsi-i18n="sixtyFour">64 并发</span></div><div><strong>≈1.00×</strong><span>vs vLLM-Omni</span></div><div><strong>2.47×</strong><span>vs SGLang-Omni</span></div></div><p class="benchmark-note" data-rsi-i18n="dramaBench">作者报告 · 单张 B300 · 3 轮中位数；vLLM-Omni C64 仅完成 2 轮，第 3 轮超时，≈1.00× 表示基本持平。配置与 codec 精度不同。</p><a class="benchmark-source" href="https://github.com/InferMatrixLab/drama-3-single-b300-engine/blob/58a1882a4d941f8d21bfce6be37d3d5e7c9fde80/docs/current-results.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="benchmarkSource">查看固定版本数据与测试条件 ↗</a></div><p class="rsi-limit" data-rsi-i18n="dramaLimit">保留 C1–C64 的性能、质量与失败记录。原始全并发吞吐目标未达成，优化暂停；不同配置和重复次数需分别解读。</p><a class="inline-link" href="https://github.com/InferMatrixLab/drama-3-single-b300-engine" target="_blank" rel="noopener noreferrer" data-rsi-i18n="viewExample">查看案例与复现说明 ↗</a></article>
-        <article class="rsi-example"><div class="rsi-example-top"><span>03 / NVIDIA H200</span><span class="rsi-status rsi-status-caution" data-rsi-i18n="minicpmStatus">H200 配置 · 待验证</span></div><h3>MiniCPM-o 4.5 Engine</h3><p data-rsi-i18n="minicpmDesc">面向 H200 的单 GPU 流式语音引擎：Thinker 与 Talker 共享分页 KV 和 CUDA Graph，Token2Wav 独立进程通过 CUDA MPS 并行解码，输出 24 kHz 音频。</p><div class="engine-benchmark"><div class="benchmark-label" data-rsi-i18n="minicpmMetric">L20X 来源数据 · 相对基线倍数</div><div class="benchmark-grid"><div class="benchmark-cohort">C1 <span data-rsi-i18n="oneRequest">单并发</span></div><div><strong>2.12×</strong><span>vs vLLM-Omni</span></div><div><strong>1.43×</strong><span>vs SGLang-Omni</span></div><div class="benchmark-cohort">C32 <span data-rsi-i18n="thirtyTwo">32 并发</span></div><div><strong>5.98×</strong><span>vs vLLM-Omni</span></div><div><strong>1.22×</strong><span>vs SGLang-Omni</span></div></div><p class="benchmark-note" data-rsi-i18n="minicpmBench">来源数据 · L20X（143 GB），非 H200 实测 · track_s_fast_r11 · 5 轮均值，C1/C32 每轮 320/640 个英文 Seed-TTS 请求；吞吐 397.43/2437.10 frames/s，首音频延迟 p50 为 126.2/654.6 ms。</p><a class="benchmark-source" href="https://github.com/InferMatrixLab/minicpm-o-4.5-single-gpu-engine/blob/a4f4778f312791c2d190b48e521141887ed160c8/docs/current-results.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="benchmarkSource">查看固定版本数据与测试条件 ↗</a></div><p class="rsi-limit" data-rsi-i18n="minicpmLimit">全指标、全并发 2× 目标未达成；r11 的 HiFT 误差有 1/190 个音频块超限，语音质量门槛待验证。来源环境显存占用约 95 GB；H200 尚待运行验证。默认 track_s_fast 与该实测配置不同。</p><a class="inline-link" href="https://github.com/InferMatrixLab/minicpm-o-4.5-single-gpu-engine" target="_blank" rel="noopener noreferrer" data-rsi-i18n="viewExample">查看案例与复现说明 ↗</a></article>
-        <article class="rsi-example" id="h3-metal"><div class="rsi-example-top"><span>04 / APPLE M5 MAX</span><span class="rsi-status rsi-status-caution" data-rsi-i18n="h3Status">视频 / 音频 · 作者报告</span></div><h3>h3-metal</h3><p data-rsi-i18n="h3Desc">面向 Apple GPU 的 Metal 原生 FastH3 / MiniMax-H3 视频与音频引擎。结合块稀疏注意力、int8 TensorOps 与常驻 DiT / 解码器，以 InferRSI 方法冻结基线并交替测试候选。</p><div class="engine-benchmark"><div class="benchmark-label" data-rsi-i18n="h3Metric">单片 warm 延迟 · 相对 h3.c 20 步</div><div class="benchmark-grid"><div class="benchmark-cohort">H3<span data-rsi-i18n="h3Twenty">原模型 · 20 步</span></div><div><strong>29.89 s</strong><span data-rsi-i18n="h3Warm">同进程复用状态</span></div><div><strong>2.45×</strong><span>vs h3.c</span></div><div class="benchmark-cohort">FastH3<span data-rsi-i18n="h3Four">蒸馏模型 · 4 步</span></div><div><strong>18.20 s</strong><span data-rsi-i18n="h3Warm">同进程复用状态</span></div><div><strong>4.03×</strong><span data-rsi-i18n="h3Different">不同 checkpoint / 步数</span></div></div><p class="benchmark-note" data-rsi-i18n="h3Bench">作者报告 · M5 Max 40 核 GPU / 128 GB / macOS 27；768×448、49 帧、seed 0，逐引擎测试。Cold 为 54.29 / 48.23 s；warm 分别为第 2–4 片均值 / 两轮 A/B/B/A 均值。</p><a class="benchmark-source" href="https://github.com/zuiho-kai/h3-metal/blob/4ba47a3eabdbebf801ac6664b31f8ec168bc57a8/README.md#performance" target="_blank" rel="noopener noreferrer" data-rsi-i18n="benchmarkSource">查看固定版本数据与测试条件 ↗</a></div><p class="rsi-limit" data-rsi-i18n="h3Limit">FastH3 使用蒸馏权重和稀疏注意力，倍数不是同模型、同质量的纯引擎加速结论。未独立重跑；无人值守的模型驱动搜索仍在 roadmap 中。</p><a class="inline-link" href="https://github.com/zuiho-kai/h3-metal" target="_blank" rel="noopener noreferrer" data-rsi-i18n="viewExample">查看案例与复现说明 ↗</a></article>
-      </div>
+      <section class="rsi-case-group" id="existing-engine-cases" aria-labelledby="existing-cases-title">
+        <h3 id="existing-cases-title" data-rsi-i18n="existingCases">已有引擎优化 · 实践案例</h3>
+        <div class="rsi-case-grid">
+          <article class="rsi-case">
+            <h4>DeepSeek V4.1 Flash</h4>
+            <p class="case-context" data-rsi-i18n="deepseekContext">昇腾 910C · 128K 输入 / 1K 输出</p>
+            <p class="case-result"><strong>+90.6%</strong><span data-rsi-i18n="deepseekMetric">单卡解码吞吐</span></p>
+            <p class="case-note" data-rsi-i18n="deepseekNote">并发上限 1,152。相较初版，吞吐从 1,223 升至 2,330 token/s，平均输出间隔从 21.75 增至 35.41 ms。</p>
+            <a class="case-source" href="https://github.com/jiaran-king/dsv4.1-optimize/blob/6e121635dd6deae5d11aa86e15ab8646885fe519/docs/case21-c1152.md#L7-L21" target="_blank" rel="noopener noreferrer" data-rsi-i18n="runReport">测试记录 ↗</a>
+          </article>
+          <article class="rsi-case">
+            <h4>Hy4-Flash-FP8</h4>
+            <p class="case-context" data-rsi-i18n="hy4Context">8 × 昇腾 950DT · LongBench v2</p>
+            <p class="case-result"><strong>−67.1%</strong><span data-rsi-i18n="hy4Metric">每个输出 token 耗时</span></p>
+            <p class="case-note" data-rsi-i18n="hy4Note">20 条长请求逐条运行。初版到第 41 轮，中位数从 11.44 降至 3.76 ms。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/InferRSI/issues/613#issuecomment-7149002994" target="_blank" rel="noopener noreferrer" data-rsi-i18n="round41">第 41 轮记录 ↗</a>
+          </article>
+          <article class="rsi-case">
+            <h4>MiniMax-H3-Image</h4>
+            <p class="case-context" data-rsi-i18n="imageContext">4 × 昇腾 910B1 · 4,736 × 3,552</p>
+            <p class="case-result"><strong>−35.1%</strong><span data-rsi-i18n="imageMetric">文生图耗时</span></p>
+            <p class="case-note" data-rsi-i18n="imageNote">同版服务生成一张大图，原生配置耗时中位数为 16.93 秒，优化后为 10.99 秒。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/InferRSI/blob/1fb4bdfe9fcf9d4b043fe60a1dcde0c1896a2e25/evidence/h3-image-ascend/results/summary.json#L1605-L1703" target="_blank" rel="noopener noreferrer" data-rsi-i18n="runReport">测试记录 ↗</a>
+          </article>
+          <article class="rsi-case">
+            <h4>MiniMax-H3</h4>
+            <p class="case-context" data-rsi-i18n="videoContext">8 × 昇腾 910B1 · 5 秒有声视频</p>
+            <p class="case-result"><strong>−73.45%</strong><span data-rsi-i18n="videoMetric">端到端耗时</span></p>
+            <p class="case-note" data-rsi-i18n="videoNote">同为单请求、50 步去噪，启用 Cache-DiT 后平均耗时从 407.27 降至 108.12 秒。14 组音画对照均通过。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/InferRSI/blob/919ed42c0d01dc0aa3b613085b9041d735d2d4db/evidence/h3-ref2va-ascend-293/results/final-5s/README.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="runReport">测试记录 ↗</a>
+          </article>
+        </div>
+      </section>
+      <section id="dedicated-engine-cases" class="rsi-case-group" aria-labelledby="dedicated-engine-title">
+        <h3 id="dedicated-engine-title" data-rsi-i18n="dedicatedTitle">专用引擎 · 实践案例</h3>
+        <div class="rsi-case-grid">
+          <article class="rsi-case" id="qwen3-tts-engine">
+            <h4>Qwen3-TTS Engine</h4>
+            <p class="case-context" data-rsi-i18n="ttsContext">昇腾 910B1 · 1.7B · BF16</p>
+            <p class="case-result"><strong>4.81×</strong> <span data-rsi-i18n="ttsMetric">单并发音频吞吐，相比 vLLM-Omni</span></p>
+            <p class="case-note" data-rsi-i18n="ttsNote">64 并发时为 2.41×。三轮均值，基线含兼容性修补。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/qwen3-tts-engine/blob/b4451682abac651f26046f8d27467de3f007e1e7/README.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="authorResults">作者测试记录 ↗</a>
+          </article>
+          <article class="rsi-case" id="drama-3-engine">
+            <h4>Drama 3 Engine</h4>
+            <p class="case-context" data-rsi-i18n="dramaContext">NVIDIA B300 · 流式语音合成</p>
+            <p class="case-result"><strong>1.58×</strong> <span data-rsi-i18n="dramaMetric">单并发音频吞吐，相比 vLLM-Omni</span></p>
+            <p class="case-note" data-rsi-i18n="dramaNote">64 并发时持平，基线三轮中一轮超时。全并发吞吐目标未达成。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/drama-3-single-b300-engine/blob/58a1882a4d941f8d21bfce6be37d3d5e7c9fde80/docs/current-results.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="authorResults">作者测试记录 ↗</a>
+          </article>
+          <article class="rsi-case" id="minicpm-o-4-5-engine">
+            <h4>MiniCPM-o 4.5 Engine</h4>
+            <p class="case-context" data-rsi-i18n="minicpmContext">NVIDIA L20X 实测 · 目标 H200 待验证</p>
+            <p class="case-result"><strong>2.12×</strong> <span data-rsi-i18n="minicpmMetric">单并发音频吞吐，相比 vLLM-Omni</span></p>
+            <p class="case-note" data-rsi-i18n="minicpmNote">32 并发时为 5.98×。r11 有 1/190 个音频块超出 HiFT 误差界限，语音质量待验证，全指标 2× 目标未达成。</p>
+            <a class="case-source" href="https://github.com/InferMatrixLab/minicpm-o-4.5-single-gpu-engine/blob/a4f4778f312791c2d190b48e521141887ed160c8/docs/current-results.md" target="_blank" rel="noopener noreferrer" data-rsi-i18n="authorResults">作者测试记录 ↗</a>
+          </article>
+          <article class="rsi-case" id="h3-metal">
+            <h4>h3-metal</h4>
+            <p class="case-context" data-rsi-i18n="h3Context">Apple M5 Max · 768×448 · 49 帧</p>
+            <p class="case-result"><strong>2.45×</strong> <span data-rsi-i18n="h3Metric">热态视频生成加速，相比 h3.c</span></p>
+            <p class="case-note" data-rsi-i18n="h3Note">同一原版 H3，均为 20 步。单片热态耗时从 h3.c 的 73.30 秒降至 29.89 秒。</p>
+            <a class="case-source" href="https://github.com/zuiho-kai/h3-metal/blob/4ba47a3eabdbebf801ac6664b31f8ec168bc57a8/README.md#performance" target="_blank" rel="noopener noreferrer" data-rsi-i18n="authorResults">作者测试记录 ↗</a>
+          </article>
+        </div>
+      </section>
       <a class="recipe-portal" href="https://recipes.infermatrix.si"><div><span class="recipe-label">INFERMATRIX RECIPES</span><h3 data-rsi-i18n="recipesTitle">找到模型与硬件的部署起点。</h3><p data-rsi-i18n="recipesDesc">进入独立 Recipes 站点，浏览部署配方、适用环境与证据来源。无需登录，即可浏览。</p></div><span class="recipe-arrow" aria-hidden="true">↗</span></a>
     </section>
     <section class="partners section-shell" id="partners" aria-labelledby="partners-title">

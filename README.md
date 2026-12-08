@@ -61,9 +61,10 @@ Bind each custom domain in its Pages project. The registrar must delegate `infer
 - A video showcase with vLLM-Omni, InferRSI, and vLLM-GR groups, local poster previews, click-to-play and fullscreen controls.
 - A bilingual Partners section featuring OpenDirector and OpenVoice, with their official logos and GitHub repositories.
 - InferRSI as an evidence-driven optimization direction, with a brand-styled, scalable architecture SVG.
+- Four Ascend optimization case studies compare DeepSeek V4.1 Flash decode throughput, Hy4-Flash-FP8 output-token time, MiniMax-H3-Image generation latency and MiniMax-H3 video latency with their respective baselines. The bilingual cards link to the corresponding experiment.
 - Qwen3-TTS and Drama 3 dedicated-engine examples with pinned, workload-specific C1/C64 audio-throughput comparisons. See `INFERRSI.md` and `BENCHMARK_EVIDENCE.json`; these are author-reported results, not independently rerun benchmarks.
 - MiniCPM-o 4.5 single-GPU streaming speech: H200 target configuration with explicitly labelled L20X source C1/C32 measurements and reproduction links. The all-metric 2× target is unmet; the measured r11 profile has a HiFT numerical failure and pending speech-quality gates.
-- h3-metal as a fourth dedicated-engine example: original H3 and distilled FastH3 on Apple M5 Max, with separate cold/warm measurements, pinned evidence and explicit checkpoint/quality limitations.
+- h3-metal compares warm clip latency with h3.c on Apple M5 Max using the original H3 model at 20 steps. The linked evidence includes the separate distilled FastH3 measurements.
 - InferRSI in the bilingual ecosystem explorer.
 - Public Recipes catalog links in the navigation and InferRSI section.
 

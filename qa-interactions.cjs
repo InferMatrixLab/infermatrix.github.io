@@ -119,31 +119,62 @@ const finalRun=run();vm.runInContext("setCapability('optimization')",finalRun.ct
  console.log('PASS: vLLM-GR exploration tab, map connection, related project filter, and bilingual copy.');
 }
 
-// Dedicated-engine content must survive both language directions without losing evidence qualifiers.
+// Read the published HTML so this covers the no-script content and the live translations.
 {
  const html=fs.readFileSync(__dirname+'/index.html','utf8');
- const card=html.match(/<article class="rsi-example" id="h3-metal">([\s\S]*?)<\/article>/)?.[1];
- assert(card, 'h3-metal example exists in no-JavaScript HTML');
- assert.equal((html.match(/<article class="rsi-example"/g)||[]).length,4);
- const nodes=[...card.matchAll(/<[^>]+data-rsi-i18n="([^"]+)"[^>]*>([^<]*)<\//g)].map(([,key,text])=>({dataset:{rsiI18n:key},textContent:text}));
+ const wrapper=new Element('div');
+ wrapper.innerHTML=html;
+ const group=wrapper.querySelector('#dedicated-engine-cases');
+ assert(group, 'Dedicated-engine examples have a direct anchor');
+ const cards=group.querySelectorAll('article.rsi-case');
+ const evidence=JSON.parse(fs.readFileSync(__dirname+'/BENCHMARK_EVIDENCE.json','utf8'));
+ const rows=evidence.drama.rows.filter(row=>row.concurrency===1);
+ const throughput=framework=>rows.find(row=>row.framework===framework).metrics.throughput_frames_s;
+ const expected=[
+   ['qwen3-tts-engine', evidence.qwen, evidence.qwen.cohorts[0].ratio_vs_vllm.toFixed(2)+'×'],
+   ['drama-3-engine', evidence.drama, (throughput('standalone')/throughput('vllm')).toFixed(2)+'×'],
+   ['minicpm-o-4-5-engine', evidence.minicpm, evidence.minicpm.cohorts[0].ratio_vs_vllm.toFixed(2)+'×'],
+   ['h3-metal', evidence.h3_metal, (evidence.h3_metal.rows[1].warm_s / evidence.h3_metal.rows[2].warm_s).toFixed(2)+'×']
+ ];
+ assert.equal(cards.length,expected.length);
+ for (const [id,source,metric] of expected) {
+   const card=group.querySelector('#'+id);
+   assert(card.querySelector('h4').textContent);
+   assert.equal(card.querySelector('.case-source').getAttribute('href'),source.source);
+   assert.equal(card.querySelector('.case-result strong').textContent,metric);
+ }
+
+ const existing=wrapper.querySelector('#existing-engine-cases');
+ const series=evidence.existing_engines;
+ const comparisons=[
+   [series.deepseek_v41_flash, 'per_decode_card_tokens_per_second', 1],
+   [series.hy4_flash_fp8, 'median_request_tpot_ms', 1],
+   [series.minimax_h3_image, 'median_end_to_end_s', 1],
+   [series.minimax_h3_video, 'mean_end_to_end_s', 2]
+ ];
+ assert.equal(existing.querySelectorAll('article.rsi-case').length,comparisons.length);
+ for (const [report,metric,precision] of comparisons) {
+   const card=existing.querySelector('a[href="'+report.source+'"]').closest('article');
+   const [baseline,tuned]=report[metric];
+   const change=100*(tuned/baseline-1);
+   assert.equal(card.querySelector('.case-result strong').textContent,
+     (change>0?'+':'−')+Math.abs(change).toFixed(precision)+'%');
+ }
+ const nodes=wrapper.querySelectorAll('.rsi-case-group [data-rsi-i18n]');
+ const original=nodes.map(node=>node.textContent);
  let observer;
  const document={documentElement:{lang:'zh-CN'},querySelectorAll:()=>nodes};
- const context={document,MutationObserver:class{constructor(fn){observer=fn}observe(){}}};
- vm.runInNewContext(fs.readFileSync(__dirname+'/inferrsi.js','utf8'),context);
- const text=()=>nodes.map(n=>n.textContent).join(' ');
- assert(text().includes('未独立重跑'));
+ vm.runInNewContext(fs.readFileSync(__dirname+'/inferrsi.js','utf8'),{
+   document,MutationObserver:class{constructor(fn){observer=fn}observe(){}}
+ });
  document.documentElement.lang='en';observer();
- assert(text().includes('Author-reported'));
- assert(text().includes('Different checkpoint / steps'));
- assert(text().includes('Not independently rerun'));
- assert(text().includes('remains on the roadmap'));
+ for (const node of nodes) assert(!/[\u3400-\u9fff]/u.test(node.textContent),node.dataset.rsiI18n);
+ const mini=group.querySelector('#minicpm-o-4-5-engine');
+ assert.match(mini.querySelector('.case-context').textContent,/L20X.*H200.*unverified/);
+ assert.match(mini.querySelector('.case-note').textContent,/HiFT error bound.*Speech quality is unverified/);
+ assert.match(group.querySelector('#drama-3-engine .case-note').textContent,/tied.*timed out/);
+ assert.match(group.querySelector('#h3-metal .case-note').textContent,/original H3 at 20 steps.*73\.30 s.*29\.89 s/);
  document.documentElement.lang='zh-CN';observer();
- assert(text().includes('未独立重跑'));
- const evidence=JSON.parse(fs.readFileSync(__dirname+'/BENCHMARK_EVIDENCE.json','utf8')).h3_metal;
- for(const row of evidence.rows.slice(2)){
-  assert.equal(Number((73.3/row.warm_s).toFixed(2)),row.warm_speedup_vs_h3c);
-  assert.equal(Number((134.6/row.warm_s).toFixed(2)),row.warm_speedup_vs_mlx);
- }
- assert(card.includes(evidence.source));
- console.log('PASS: h3-metal static content, EN/ZH round trip, evidence qualifiers, pinned source and ratios.');
+ assert.deepEqual(nodes.map(node=>node.textContent),original);
+ console.log('PASS: eight bilingual case studies, source links, benchmark arithmetic, limitations and section anchors.');
 }

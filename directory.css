@@ -159,6 +159,64 @@ main .section-shell .section-heading > p {
 .explorer-tabs { min-width: 0; }
 .rsi .section-heading { align-items: center; }
 .rsi .section-kicker { margin-bottom: 14px; }
+.rsi-scope { margin-bottom: 26px; }
+.rsi-case-group { margin-block-start: 26px; }
+.rsi-case-group > h3 {
+  margin: 0 0 12px;
+  font: 600 clamp(18px, 1.8cqw, 23px)/1.35 var(--font);
+}
+.rsi-case-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.rsi-case {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  background: #101b2c;
+  border: 1px solid #29384d;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rsi-case h4 { margin: 0; font: 600 17px/1.35 var(--display); letter-spacing: -.02em; }
+.case-context, .case-note { font: 400 13px/1.5 var(--font); }
+.case-context { margin: 3px 0 0; color: #a9bad0; }
+.case-result {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid #2a384a;
+  font: 500 13px/1.45 var(--font);
+  color: #deebf7;
+}
+.case-result strong {
+  font: 600 clamp(22px, 2cqw, 27px)/1.15 var(--display);
+  letter-spacing: -.035em;
+  color: #9ee6e0;
+}
+.case-note { margin: 0 0 8px; color: #c0cede; overflow-wrap: break-word; }
+.case-source {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  min-height: 28px;
+  color: #a1cffa;
+  font: 500 13px/1.4 var(--font);
+}
+.case-source:hover, .case-source:focus-visible { color: white; text-decoration: underline; text-underline-offset: 3px; }
+@container content (max-width: 1019px) {
+  .rsi-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container content (max-width: 519px) {
+  .rsi-case-grid { grid-template-columns: 1fr; gap: 10px; }
+  .rsi-case { padding: 14px 16px 10px; }
+}
 .partner-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
@@ -212,6 +270,4 @@ main > .open-source { margin-top: 40px; padding: clamp(26px, 4vw, 56px); border:
   .vision-detail summary { gap: 10px; }
   main .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; margin-bottom: 16px; }
   .explorer-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rsi-examples { grid-template-columns: 1fr; }
-  .rsi-example { padding: 20px; }
 }

@@ -1,6 +1,39 @@
 {
   "checked_at": "2026-10-19T08:47:00Z",
   "verification": "Source documents and arithmetic independently checked; hardware experiments NOT rerun.",
+  "existing_engines": {
+    "checked_on": "2026-12-08",
+    "deepseek_v41_flash": {
+      "source": "https://github.com/jiaran-king/dsv4.1-optimize/blob/6e121635dd6deae5d11aa86e15ab8646885fe519/docs/case21-c1152.md#L7-L21",
+      "workload": "Ascend 910C, 4,608 requests, 128K input and 1K output tokens, concurrency cap of 1,152",
+      "comparison": "Initial single input renderer deployment to the case 21 deployment",
+      "per_decode_card_tokens_per_second": [1222.56, 2330.28],
+      "mean_tpot_ms": [21.75, 35.41],
+      "quality": "The final run matched all 192 long-question numeric answers and answered 7 fewer of the 1,319 short questions correctly."
+    },
+    "hy4_flash_fp8": {
+      "baseline_source": "https://github.com/InferMatrixLab/InferRSI/issues/613#issuecomment-7121157226",
+      "source": "https://github.com/InferMatrixLab/InferRSI/issues/613#issuecomment-7149002994",
+      "workload": "8 × Ascend 950DT, 20 sequential LongBench v2 requests, 130,048 input and 1,024 output tokens per request",
+      "comparison": "Initial configuration to round 41",
+      "median_request_tpot_ms": [11.4392, 3.7604]
+    },
+    "minimax_h3_image": {
+      "source": "https://github.com/InferMatrixLab/InferRSI/blob/1fb4bdfe9fcf9d4b043fe60a1dcde0c1896a2e25/evidence/h3-image-ascend/results/summary.json#L1605-L1703",
+      "workload": "4 × Ascend 910B1, 4,736 × 3,552 text-to-image, three timed HTTP requests per configuration",
+      "comparison": "Stock settings to the tuned configuration on the same service version",
+      "median_end_to_end_s": [16.933, 10.986],
+      "target_s": 7.34
+    },
+    "minimax_h3_video": {
+      "source": "https://github.com/InferMatrixLab/InferRSI/blob/919ed42c0d01dc0aa3b613085b9041d735d2d4db/evidence/h3-ref2va-ascend-293/results/final-5s/README.md",
+      "workload": "8 × Ascend 910B1, 5 s video with audio, one request at a time, 50 denoising steps",
+      "comparison": "Dense baseline to Cache-DiT",
+      "mean_end_to_end_s": [407.269, 108.120],
+      "quality": "All 14 matched audio/video pairs passed the campaign checks.",
+      "mean_per_card_peak_memory_increase_gib": 0.78
+    }
+  },
   "qwen": {
     "source": "https://github.com/InferMatrixLab/qwen3-tts-engine/blob/b4451682abac651f26046f8d27467de3f007e1e7/README.md",
     "raw_source": "https://github.com/InferMatrixLab/qwen3-tts-engine/blob/b4451682abac651f26046f8d27467de3f007e1e7/evidence/campaign-20261017/results/final-three-arm-performance.json",
