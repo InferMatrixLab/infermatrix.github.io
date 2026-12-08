@@ -7,6 +7,10 @@
     "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "bytes": 48256
   },
+  "assets/infermatrix-poster.jpg": {
+    "sha256": "245fbc684d1cae201b660e203baa735f9c25918e4c2566fd27ab6d6ad5d5f318",
+    "bytes": 312904
+  },
   "assets/infermatrix-poster.png": {
     "sha256": "79d4c4265b2d7c5635056ab49064469ab48c98dfb326e2e1fcbfbb1c3effe5ad",
     "bytes": 2655041
@@ -164,7 +168,7 @@
     "bytes": 33886
   },
   "assets/video-resources.json": {
-    "sha256": "b4a19484c9c514e48b1c30301e0189fb83cc46680d1088681ec29b913d70ce5a",
-    "bytes": 12101
+    "sha256": "3816c4b9b4afc6565534afc9fb953293749978ea586bb6c32629a6ce64c6d6a6",
+    "bytes": 18087
   }
 }

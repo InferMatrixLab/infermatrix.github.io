@@ -57,7 +57,7 @@ Bind each custom domain in its Pages project. The registrar must delegate `infer
 
 ## Latest additions
 
-- A bilingual Video resources column for external learning tutorials and project talks, with project/type filters and search. Eleven links cover vLLM-Omni, afd-plugin and vllm-router, with available publisher information and verification sources retained.
+- A bilingual video library with 16 tutorials and talks across vLLM-Omni, afd-plugin, vllm-router, InferRSI and vLLM-GR. Readers can filter by project or type and search in either language.
 - A video showcase with vLLM-Omni, InferRSI, and vLLM-GR groups, local poster previews, click-to-play and fullscreen controls.
 - A bilingual Partners section featuring OpenDirector and OpenVoice, with their official logos and GitHub repositories.
 - InferRSI as an evidence-driven optimization direction, with a brand-styled, scalable architecture SVG.
@@ -81,7 +81,7 @@ for the optional dependency-free Node preview and interaction checklist.
 
 首页导航的「视频资源」指向 `#video-resources`，与「演示展示」分别维护。专栏收录学习教程、技术分享和宣讲回放的外部链接，点击后在新窗口打开原发布平台，不嵌入或下载视频。
 
-资源清单集中在 `assets/video-resources.json`。当前收录 11 条：vLLM-Omni 8 条、afd-plugin 2 条、vllm-router 1 条；其他四个项目暂无已收录的教程或宣讲回放。用户指定合集分集时保留 `p` 参数，并移除分享链接中的跟踪参数；可用 B 站官方分页元数据核实分集标题、讲者（标题明确标注时）与时长。每添加一条资源，填写以下格式；示例仅说明字段，不是已收录的视频：
+资源清单集中在 `assets/video-resources.json`。当前共 16 条，包括 vLLM-Omni 11 条、afd-plugin 2 条，以及 vllm-router、InferRSI 和 vLLM-GR 各 1 条。用户指定合集分集时保留 `p` 参数，并移除分享链接中的跟踪参数；可用 B 站官方分页元数据核实分集标题、讲者（标题明确标注时）与时长。每添加一条资源，填写以下格式；示例仅说明字段，不是已收录的视频：
 
 ```json
 {

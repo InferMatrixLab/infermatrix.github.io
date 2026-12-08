@@ -39,7 +39,8 @@ The vLLM-Omni and afd-plugin source repositories had no separate NOTICE in the c
 
 - `assets/infermatrix-logo.png`: supplied InferMatrix logo, 2048 × 683; original PNG bytes preserved.
 - `assets/favicon.svg`: favicon wrapper embedding that exact original logo PNG. The SVG changes the presentation viewport; it does not redraw the logo.
-- `assets/infermatrix-poster.png`: supplied InferMatrix brand poster, 1862 × 2048; original PNG bytes preserved.
+- [InferMatrix brand poster](assets/infermatrix-poster.jpg) is the supplied 1800 × 900 JPEG featuring seven projects. The preview and download use the original file.
+- [Earlier InferMatrix poster](assets/infermatrix-poster.png) is the 1862 × 2048 PNG used as the source for the architecture redraws below.
 
 These assets were supplied for this website. No additional license grant for the logo, poster, or third-party marks within them is made here. The licenses for the upstream figures above do not apply to InferMatrix branding as a whole.
 

@@ -1,5 +1,76 @@
 [
   {
+    "id": "omni-anniversary-beyond-words",
+    "project": "omni",
+    "type": "talk",
+    "title": {
+      "zh": "言外万千｜vLLM-Omni 一周年宣传片",
+      "en": "Beyond Words | vLLM-Omni First Anniversary Film"
+    },
+    "description": {
+      "zh": "用声音和画面讲述文字之外的表达。第 1 集为中文版（3:54），第 2 集为英文版（4:00）。",
+      "en": "An anniversary short about what voices and images convey beyond words. Part 1 is in Chinese (3:54), and part 2 is in English (4:00)."
+    },
+    "url": "https://www.bilibili.com/video/BV16KkCzjE8n/",
+    "platform": "Bilibili",
+    "publisher": "vllm_project",
+    "publishedAt": "2026-12-03",
+    "originalTitle": "vLLM-Omni一周年宣传片：言外万千",
+    "sourceCid": 44140529651,
+    "sourceUrl": "https://api.bilibili.com/x/article/cards?ids=BV16KkCzjE8n",
+    "partsSourceUrl": "https://api.bilibili.com/x/player/pagelist?bvid=BV16KkCzjE8n",
+    "sourceNote": "The official part list identifies both language versions. The watch link opens the Chinese first part. Durations in the description are per part.",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "omni-classroom-model-loading-offloading",
+    "project": "omni",
+    "type": "tutorial",
+    "title": {
+      "zh": "显存不够，模型怎么跑？Loader、Offloader 与 HWR 重构",
+      "en": "Running Models with Limited GPU Memory: Loader, Offloader and HWR"
+    },
+    "description": {
+      "zh": "vLLM 小课堂第 22 期。侯安捷讲解模型加载与卸载，以及显存受限时如何运行模型。",
+      "en": "In vLLM Classroom #22, Hou Anjie explains how model loading and offloading work when GPU memory is limited."
+    },
+    "url": "https://www.bilibili.com/video/BV11mxk6hE3F/",
+    "platform": "Bilibili",
+    "publisher": "vllm_project",
+    "speaker": "侯安捷",
+    "publishedAt": "2026-10-31",
+    "duration": "1:17:33",
+    "originalTitle": "vLLM小课堂（二十二）：显存不够模型也能跑得起来？！loader/offloader/HWR 重构",
+    "sourceCid": 43205329452,
+    "sourceUrl": "https://api.bilibili.com/x/article/cards?ids=BV11mxk6hE3F",
+    "sourceNote": "The archive card identifies vLLM Classroom #22. The uploader names 侯安捷 as the speaker and 汪志鹏 as the host.",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "omni-singapore-meetup-world-models",
+    "project": "omni",
+    "type": "talk",
+    "title": {
+      "zh": "vLLM 新加坡 Meetup 回放｜世界模型实时交互",
+      "en": "vLLM Singapore Meetup | Real-Time World Model Interaction"
+    },
+    "description": {
+      "zh": "整场技术交流回放。41:21 起，Taichang Zhou 分享 vLLM-Omni 如何让世界模型实时交互。",
+      "en": "Full meetup recording. At 41:21, Taichang Zhou presents real-time world model interaction with vLLM-Omni."
+    },
+    "url": "https://www.bilibili.com/video/BV1ymss6CEbc/",
+    "platform": "Bilibili",
+    "publisher": "vllm_project",
+    "publishedAt": "2026-11-19",
+    "eventDate": "2026-11-13",
+    "duration": "2:28:29",
+    "originalTitle": "vLLM 新加坡技术交流回放｜Prefill、SM12x、世界模型、强化学习与 Vera Rubin",
+    "sourceCid": 43719265057,
+    "sourceUrl": "https://api.bilibili.com/x/article/cards?ids=BV1ymss6CEbc",
+    "sourceNote": "The archive card identifies the full recording. The uploader gives the event date, chapter start (00:41:21) and speaker for the vLLM-Omni session.",
+    "verifiedAt": "2026-12-08"
+  },
+  {
     "id": "omni-efficient-inference-framework-talk",
     "project": "omni",
     "type": "talk",
@@ -225,5 +296,51 @@
     "sourceUrl": "https://www.bilibili.com/video/BV1BxBKBVEZd/",
     "sourceNote": "The indexed Bilibili page verifies the original recording, publisher and upload date. The displayed title uses the site’s vllm-router spelling. This is a community lesson, not a project-official recording. Direct playback was not verified.",
     "verifiedAt": "2026-10-28"
+  },
+  {
+    "id": "inferrsi-model-adaptation-and-benchmarking",
+    "project": "inferrsi",
+    "type": "tutorial",
+    "title": {
+      "zh": "InferRSI × vLLM-Omni：用 Agent App 加速模型接入与性能优化",
+      "en": "InferRSI × vLLM-Omni: Accelerating Model Integration and Optimization with Agent Apps"
+    },
+    "description": {
+      "zh": "vLLM 小课堂第 23 期。InferMatrix 团队以图像、视频和语音模型为例，讲解如何用质量检查、性能对比和独立复测验证优化效果。",
+      "en": "In vLLM Classroom #23, the InferMatrix team uses image, video and speech models to show how quality checks, benchmarks and independent retests verify an optimization."
+    },
+    "url": "https://www.bilibili.com/video/BV1Mwy8z8Ese/",
+    "platform": "Bilibili",
+    "publisher": "vllm_project",
+    "publishedAt": "2026-11-21",
+    "duration": "1:10:31",
+    "originalTitle": "vLLM小课堂(二十三) : InferRSI × vLLM-Omni 用 Agent App 加速模型接入与性能优化",
+    "sourceCid": 44149834523,
+    "sourceUrl": "https://api.bilibili.com/x/article/cards?ids=BV1Mwy8z8Ese",
+    "sourceNote": "The archive card supplies the recording title and the uploader’s description of the session. The single part has an editing filename.",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "id": "gr-classroom-low-latency-generative-recommendation",
+    "project": "gr",
+    "type": "tutorial",
+    "title": {
+      "zh": "vLLM-GR：低时延生成式推荐系统实践",
+      "en": "Low-Latency Generative Recommendation with vLLM-GR"
+    },
+    "description": {
+      "zh": "vLLM 小课堂第 24 期。以 OneRec 为例，讲解束搜索、KV 缓存共享和 GPU 候选筛选如何影响推荐延迟。",
+      "en": "vLLM Classroom #24 uses OneRec to explain how beam search, shared KV caches and GPU candidate filtering affect recommendation latency."
+    },
+    "url": "https://www.bilibili.com/video/BV1wc1TzRE95/",
+    "platform": "Bilibili",
+    "publisher": "vllm_project",
+    "publishedAt": "2026-11-28",
+    "duration": "1:22:02",
+    "originalTitle": "vLLM小课堂 ( 二十四 ) : vLLM-GR, 低时延生成式推荐系统实践",
+    "sourceCid": 43995496804,
+    "sourceUrl": "https://api.bilibili.com/x/article/cards?ids=BV1wc1TzRE95",
+    "sourceNote": "The archive card identifies vLLM Classroom #24. The uploader describes OneRec, beam search, KV cache sharing and GPU candidate filtering.",
+    "verifiedAt": "2026-12-08"
   }
 ]

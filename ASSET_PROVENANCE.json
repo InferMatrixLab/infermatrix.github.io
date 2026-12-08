@@ -101,6 +101,16 @@
       "bytes": 882601
     },
     {
+      "file": "assets/infermatrix-poster.jpg",
+      "origin": "supplied-poster",
+      "license": "No new license grant asserted",
+      "width": 1800,
+      "height": 900,
+      "changes": "Original supplied seven-project JPEG preserved",
+      "sha256": "245fbc684d1cae201b660e203baa735f9c25918e4c2566fd27ab6d6ad5d5f318",
+      "bytes": 312904
+    },
+    {
       "file": "assets/infermatrix-poster.png",
       "origin": "supplied-poster",
       "license": "No new license grant asserted",

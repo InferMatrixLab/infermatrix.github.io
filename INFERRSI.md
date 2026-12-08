@@ -12,7 +12,7 @@ InferRSI is positioned as a user-driven CLI optimization workbench, not an auton
 
 Recipes entry: https://recipes.infermatrix.si . Website content and audiences are managed separately; preserve the existing brand site's audience.
 
-The prior v9 video showcase, original logo and six original architecture assets are retained. Historical poster artwork still contains six projects and is not rewritten.
+The six-project poster remains the source of the historical architecture redraws. The current website poster shows seven projects, including InferRSI.
 
 ## Performance comparisons
 Pinned author-reported audio throughput added for C1 and C64. Qwen3-TTS uses three-run means; Drama uses medians, except vLLM-Omni C64 has only two completed runs plus a timeout. Drama C64 is approximately parity with vLLM-Omni; 2.47× applies only to SGLang-Omni. Tests were not rerun for the website. Detailed sources and configuration evidence are in `BENCHMARK_EVIDENCE.json`.

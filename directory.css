@@ -227,8 +227,14 @@ main .section-shell .section-heading > p {
 .partners .partner-logo img { max-width: 270px; max-height: 100%; object-fit: contain; }
 .partners .partner-info { display: flex; flex-direction: column; align-items: flex-start; }
 .partners .partner-info .inline-link { margin-top: auto; }
-main > .open-source { margin-top: 40px; padding: clamp(26px, 4vw, 56px); border: 1px solid var(--line); border-radius: 18px; }
+main > .open-source { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 24px; margin-top: 40px; padding: clamp(26px, 4vw, 56px); border: 1px solid var(--line); border-radius: 18px; }
+.open-source .source-art { position: static; width: auto; height: auto; opacity: 1; mask-image: none; border-radius: 6px; }
+.open-source .source-art img { position: static; width: 100%; height: auto; filter: none; }
 .open-source .source-inner h2 { margin-block: 12px; font-size: clamp(36px, 5cqw, 58px); }
+.poster-toolbar .button { display: inline-flex; }
+@media (max-width: 480px) {
+  .poster-toolbar { flex-wrap: wrap; }
+}
 .footer.section-shell { max-width: 1536px; padding-inline: clamp(18px, 3vw, 48px); }
 @container content (min-width: 850px) {
   .resource-library {
@@ -259,6 +265,7 @@ main > .open-source { margin-top: 40px; padding: clamp(26px, 4vw, 56px); border:
   .rsi-workflow { gap: 12px; flex-wrap: wrap; }
 }
 @container content (max-width: 640px) {
+  main > .open-source { grid-template-columns: 1fr; }
   .overview-grid { grid-template-columns: 1fr; gap: 12px; }
   .overview .hero { min-height: 290px; padding: 24px; }
   .overview .hero h1 { font-size: clamp(37px, 11cqw, 58px); }
